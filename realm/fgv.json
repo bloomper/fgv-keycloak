@@ -839,6 +839,7 @@
       "fgv-archive-mcp": [],
       "fgv-spexify-mcp": [],
       "fgv-spexflix-mcp": [],
+      "fgv-membership-mcp": [],
       "fgv-membership": [
         {
           "id": "7a50e719-c3ab-4101-b848-243b16db32d8",
@@ -1928,6 +1929,15 @@
       }
     ],
     "fgv-membership": [
+      {
+        "client": "fgv-membership-mcp",
+        "roles": [
+          "USER",
+          "BOARD",
+          "TREASURER",
+          "ADMIN"
+        ]
+      },
       {
         "client": "fgv-spexregister-service",
         "roles": [
@@ -3482,6 +3492,80 @@
         },
         {
           "id": "e2f6b9d3-7a4c-4b1e-8f52-6c0a3d9e7b14",
+          "name": "sub",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "offline_access"
+      ]
+    },
+    {
+      "id": "dc5f3699-de09-45e5-aa5a-527eeaa4983e",
+      "clientId": "fgv-membership-mcp",
+      "name": "Medlemskap MCP",
+      "description": "",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://localhost:*",
+        "http://127.0.0.1:*"
+      ],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "oidc.ciba.grant.enabled": "false",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "2cfcfd2f-5d85-4601-a675-1d1b085b6b56",
+          "name": "mcp audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "${MEMBERSHIP_MCP_URL:http://localhost:8090/api/mcp}",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "id": "4bca4b83-bb18-40b5-a961-5089f34b4f1c",
           "name": "sub",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-sub-mapper",
