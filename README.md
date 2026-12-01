@@ -70,6 +70,7 @@ The clients' names and addresses are read from the environment during the import
 | `SPEXREGISTER_MCP_URL` | `http://localhost:8080/api/mcp` | MCP endpoint, added as audience to tokens for `fgv-spexregister-mcp` |
 | `MEMBERSHIP_NAME`      | `Medlemskap`                    | Name of `fgv-membership`, shown on login and in the approval email |
 | `MEMBERSHIP_URL`       | `http://localhost:3007`         | Address of Medlemskap Web, without a trailing slash; also where the login page's *Register* link goes (set it in Keycloak's environment as well, as the theme reads it) |
+| `MEMBERSHIP_MCP_URL`   | `http://localhost:8090/api/mcp` | MCP endpoint, added as audience to tokens for `fgv-membership-mcp` |
 | `REVIVAL_NAME`     | `Nyuppsättning`                 | Name of `fgv-revival`, shown on login and in the approval email  |
 | `REVIVAL_URL`      | `http://localhost:3001`         | Address of Nyuppsättning Web, without a trailing slash           |
 | `REVIVAL_MCP_URL`  | `http://localhost:8081/api/mcp` | MCP endpoint, added as audience to tokens for `fgv-revival-mcp`  |
@@ -131,6 +132,7 @@ Medlemskap (memberships and fees) has two clients:
 |--------------------------|------------------------------------|---------------------------------------------------------------------------|
 | `fgv-membership`         | Confidential, for Medlemskap Web   | Client roles `USER` (access; part of `default-roles-fgv`, like Spexipedia's), `BOARD`, `TREASURER`, `ADMIN`, and `SYNC` (Spexregister's service account) and `REVIVAL` (Nyuppsättning's); a `sub` mapper; scope mappings to the other web clients' `USER`, and theirs to Medlemskap's |
 | `fgv-membership-service` | Confidential, service account only | Service account roles `fgv-spexregister: MEMBERSHIP` and `realm-management: manage-users, view-users, query-users, query-groups, view-clients, view-realm` |
+| `fgv-membership-mcp`     | Public, for MCP clients, like `fgv-revival-mcp` | Scope mapping to `fgv-membership: USER, BOARD, TREASURER, ADMIN`, and a `sub` mapper; read-only tools for the caller's own membership and the board's numbers |
 | `fgv-external-payment-service` | Confidential, service account only | Service account role `fgv-membership: PAYMENT`, which lets an external application (a shop, say) tell Medlemskap (`POST /api/external/payments`) that someone paid |
 
 `BOARD`, `TREASURER` and `ADMIN` are given in addition to `USER`, and each also gives the roles below it; Medlemskap's
@@ -194,7 +196,7 @@ The realm also has:
 - brute force protection, and a password policy of 12 to 128 characters that differ from the username and email
   address
 - the public clients `fgv-spexregister-mcp`, `fgv-revival-mcp`, `fgv-spexipedia-mcp`, `fgv-spexify-mcp`,
-  `fgv-spexflix-mcp`, `fgv-spexgram-mcp` and `fgv-archive-mcp` for MCP clients, with PKCE and redirect URIs on
+  `fgv-spexflix-mcp`, `fgv-spexgram-mcp`, `fgv-archive-mcp` and `fgv-membership-mcp` for MCP clients, with PKCE and redirect URIs on
   `localhost` and `127.0.0.1`
 - a limit of 60 days on offline sessions
 - passkeys, which users add under *Signing in* in the account console and then sign in with instead of a
