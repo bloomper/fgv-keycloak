@@ -380,6 +380,15 @@
           "clientRole": true,
           "containerId": "90e179a1-7165-4088-a147-9a455f8148ac",
           "attributes": {}
+        },
+        {
+          "id": "ddc0baf9-3d6d-5d21-bb7d-2be3a425043b",
+          "name": "MEDIA",
+          "description": "Spexgram's and Spexflix's service accounts: the spex a user's spexare was active in",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "90e179a1-7165-4088-a147-9a455f8148ac",
+          "attributes": {}
         }
       ],
       "admin-cli": [],
@@ -1096,6 +1105,9 @@
         ],
         "fgv-spexipedia": [
           "SYNC"
+        ],
+        "fgv-spexregister": [
+          "MEDIA"
         ]
       },
       "notBefore": 0,
@@ -1122,6 +1134,9 @@
         ],
         "fgv-spexipedia": [
           "SYNC"
+        ],
+        "fgv-spexregister": [
+          "MEDIA"
         ]
       },
       "notBefore": 0,
@@ -1495,6 +1510,18 @@
         "client": "fgv-spexregister-migration",
         "roles": [
           "IMPORT"
+        ]
+      },
+      {
+        "client": "fgv-spexgram-service",
+        "roles": [
+          "MEDIA"
+        ]
+      },
+      {
+        "client": "fgv-spexflix-service",
+        "roles": [
+          "MEDIA"
         ]
       }
     ],

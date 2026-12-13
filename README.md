@@ -109,6 +109,10 @@ task categories and spexare, and writes what the sync of a settled revival recor
 Server's GraphQL API guide lists exactly what it may do. It is not an `authority` in Spexregister, so the service account is never imported as a
 Spexregister user.
 
+`MEDIA` on `fgv-spexregister` is narrower still: Spexgram's and Spexflix's servers ask only which spex a user's spexare
+was active in (`mediaUserSpex`), to show albums and videos for those active in the spex. Nothing about the spexare is
+answered.
+
 Spexify (music) and Spexflix (video) have three clients each:
 
 | Client                 | Type                                | Roles and mappings                                                        |
@@ -117,7 +121,7 @@ Spexify (music) and Spexflix (video) have three clients each:
 | `fgv-spexify-service`  | Confidential, service account only  | Service account roles and scope mappings `realm-management: view-users, view-clients`, `fgv-spexflix: SPEXIFY`, `fgv-spexipedia: SYNC`, `fgv-archive: SPEXIFY` |
 | `fgv-spexify-mcp`     | Public, for MCP clients, like `fgv-revival-mcp` | Scope mapping to `fgv-spexify: USER, EDITOR, ADMIN`; read-only catalog tools |
 | `fgv-spexflix`         | Confidential, for Spexflix Web      | Client roles `USER` (access), `EDITOR`, `ADMIN`, and for other services' accounts `SPEXIFY`, `SPEXIPEDIA` and `NOTIFY`; scope mappings to the other web clients' `USER` |
-| `fgv-spexflix-service` | Confidential, service account only  | Service account roles and scope mappings `fgv-spexify: SPEXFLIX`, `fgv-spexipedia: SYNC` |
+| `fgv-spexflix-service` | Confidential, service account only  | Service account roles and scope mappings `fgv-spexify: SPEXFLIX`, `fgv-spexipedia: SYNC`, `fgv-spexregister: MEDIA` |
 | `fgv-spexflix-mcp`    | Public, for MCP clients, like `fgv-revival-mcp` | Scope mapping to `fgv-spexflix: USER, EDITOR, ADMIN`; read-only video and playlist tools |
 
 `EDITOR` and `ADMIN` are given in addition to `USER`. The two web clients have a `sub` mapper, since the realm has no `basic` scope and the servers identify users by their Keycloak id. Each web client's tokens carry the other web clients' `USER`
@@ -143,7 +147,7 @@ Spexgram (photos and short videos) and Spexarkiv (manuscripts and sheet music) h
 | Client                 | Type                                | Roles and mappings                                                        |
 |------------------------|-------------------------------------|---------------------------------------------------------------------------|
 | `fgv-spexgram`         | Confidential, for Spexgram Web      | Client roles `USER` (access), `EDITOR`, `ADMIN`, and `SPEXIPEDIA` and `NOTIFY` for Spexipedia's service account; scope mappings to the other web clients' `USER` |
-| `fgv-spexgram-service` | Confidential, service account only  | Service account roles and scope mappings `realm-management: view-users, view-clients`, `fgv-spexipedia: SYNC` |
+| `fgv-spexgram-service` | Confidential, service account only  | Service account roles and scope mappings `realm-management: view-users, view-clients`, `fgv-spexipedia: SYNC`, `fgv-spexregister: MEDIA` |
 | `fgv-spexgram-mcp`    | Public, for MCP clients, like `fgv-revival-mcp` | No scope mapping: its tools show only public albums, whatever the user's roles |
 | `fgv-archive`          | Confidential, for Spexarkiv Web   | Client roles `USER` (access), `EDITOR`, `ADMIN`, and for other services' accounts `LINKS`, `NOTIFY` and `IMPORT` (Spexipedia) and `SPEXIFY` (Spexify); scope mappings to the other web clients' `USER` |
 | `fgv-archive-service`  | Confidential, service account only  | Service account roles and scope mappings `realm-management: view-users, view-clients`, `fgv-spexipedia: SYNC` |
@@ -183,6 +187,7 @@ credentials do little damage:
 | `fgv-spexregister-migration` | Spexregister, Medlemskap | `IMPORT` on `fgv-spexregister` and `fgv-membership` | The migration of Spexregister 1.x through their import APIs (`spexregister-spec` `docs/migration.md`); both must list it in `API_SECURITY_AUTHORIZED_PARTIES` for the run. Its Keycloak accounts are made with `fgv-admin`. Disable it when the migration is done |
 | `fgv-spexregister-service`, `fgv-spexify-service`, `fgv-spexflix-service`, `fgv-spexgram-service`, `fgv-archive-service` | Spexipedia | `fgv-spexipedia: SYNC` | The change feed of base data (`baseDataChanges`) |
 | `fgv-revival-service`    | Spexipedia     | `fgv-spexipedia: REVIVAL` | Creating revivals                                                 |
+| `fgv-spexgram-service`, `fgv-spexflix-service` | Spexregister | `fgv-spexregister: MEDIA` | The spex a user's spexare was active in, for albums and videos shown to those active in the spex |
 | `fgv-spexify-service`    | Spexarkivet    | `fgv-archive: SPEXIFY`   | *Sheet music in Spexarkivet* on tracks                            |
 | `fgv-spexify-service`, `fgv-spexflix-service` | each other | `SPEXFLIX`, `SPEXIFY` | Chapter links between videos and tracks              |
 
