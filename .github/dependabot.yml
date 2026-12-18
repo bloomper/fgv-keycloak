@@ -17,6 +17,13 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups:
+      # Storybook's packages require matching versions of each other, also for major versions.
+      # A dependency goes to the first group it matches, so keep this one first
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+          - "eslint-plugin-storybook"
       npm-minor-patch:
         update-types:
           - "minor"
