@@ -553,6 +553,15 @@
           "attributes": {}
         },
         {
+          "id": "0ed2ada3-b41c-49cb-8f1a-0c6f0bbb1767",
+          "name": "ARCHIVE",
+          "description": "Spexarkiv's service account: which published tracks are recordings of given numbers",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "122c172e-1fbc-4566-8d09-60cfe9721c33",
+          "attributes": {}
+        },
+        {
           "id": "8c0e9915-86f4-4439-9869-3b7afac540bf",
           "name": "SPEXFLIX",
           "description": "Spexflix's service account: reads published tracks",
@@ -1166,6 +1175,9 @@
         ],
         "fgv-spexipedia": [
           "SYNC"
+        ],
+        "fgv-spexify": [
+          "ARCHIVE"
         ]
       },
       "notBefore": 0,
@@ -1594,6 +1606,12 @@
       }
     ],
     "fgv-spexify": [
+      {
+        "client": "fgv-archive-service",
+        "roles": [
+          "ARCHIVE"
+        ]
+      },
       {
         "client": "fgv-spexflix-service",
         "roles": [
