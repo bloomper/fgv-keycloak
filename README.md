@@ -7,6 +7,10 @@ Keycloak image for FGV, published as `bloomper/fgv-keycloak`. It is the stock Ke
 | Providers | `providers/`           | `/opt/keycloak/providers/`               |
 | Theme     | `theme/`               | `/opt/keycloak/providers/`               |
 | Realm     | `realm/fgv.json`       | `/opt/keycloak/data/import/fgv.json`     |
+| Password blacklist | SecLists and `password-blacklist/fgv.txt` | `/opt/keycloak/data/password-blacklists/common-passwords.txt` |
+
+It also makes Keycloak generate 3072-bit RSA keys for new realms, instead of 2048-bit ones (`KC_SPI_KEYS__*` in the
+`Dockerfile`).
 
 ## Providers
 
@@ -14,6 +18,8 @@ Keycloak image for FGV, published as `bloomper/fgv-keycloak`. It is the stock Ke
 |--------------------------|-----------------|----------------------------------------------------------|
 | `legacy-fgv`             | Password hash   | Verifies passwords migrated from the previous register   |
 | `fgv-approval`           | Required action | Holds new users until an administrator approves them     |
+
+Keycloak replaces a `legacy-fgv` hash with its own default (Argon2) the first time the user logs in with the password.
 
 Registration, the emails around approval and the Cloudflare Turnstile challenge are not Keycloak's: they belong to
 Medlemskap (`fgv-membership-*`), which creates users through the admin REST API. The login page's *Register* link
@@ -33,6 +39,17 @@ Keycloak's admin console still approve a user, but send no email and leave the u
 
 Build the jar on its own with `./gradlew build` in `providers/`, which also runs the tests. It needs JDK 21 or
 later and the jar ends up in `providers/build/libs/`.
+
+## Password blacklist
+
+`common-passwords.txt` holds about 515,000 passwords that users may not choose, whatever their case. The build makes it
+from a list of leaked passwords in [SecLists][4] (MIT license), pinned to a commit and a checksum, and from
+`password-blacklist/fgv.txt`, FGV's own obvious ones. Passwords shorter than 12 characters are left out, since the
+password policy refuses them anyway. Only whole passwords match: `chalmersspexet` on the list doesn't stop
+`chalmersspexet-1948`.
+
+The realm's policy doesn't mention the list, because Keycloak refuses a policy whose file is missing and the servers'
+integration tests import `fgv.json` into the stock image. `bin/configure-keycloak.sh` in [fgv-infra-deploy][2] adds it.
 
 ## Theme
 
@@ -264,4 +281,6 @@ FGV Keycloak is open source software released under the [Apache 2.0 license][3].
 [2]: https://github.com/bloomper/fgv-infra-deploy
 
 [3]: https://www.apache.org/licenses/LICENSE-2.0.html
+
+[4]: https://github.com/danielmiessler/SecLists
 
