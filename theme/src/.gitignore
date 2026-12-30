@@ -8,10 +8,16 @@
 # shared/keycloak-ui-shared/masthead/Masthead.tsx
 # === Owned files end =====
 
-# === @keycloakify/keycloak-ui-shared v260700.0.3 ===
+# === @keycloakify/keycloak-ui-shared v260804.0.4 ===
 /shared/SessionExpirationWarningOverlay.tsx
 /shared/keycloak-ui-shared/index.ts
 /shared/keycloak-ui-shared/main.ts
+/shared/SessionExpirationWarningOverlay/index.ts
+/shared/SessionExpirationWarningOverlay/locales.ts
+/shared/SessionExpirationWarningOverlay/SessionExpirationWarningOverlay.tsx
+/shared/SessionExpiredPage/index.ts
+/shared/SessionExpiredPage/locales.ts
+/shared/SessionExpiredPage/SessionExpiredPage.tsx
 /shared/@patternfly/react-core/index.tsx
 /shared/@patternfly/react-icons/index.tsx
 /shared/@patternfly/react-styles/index.tsx
@@ -77,7 +83,7 @@
 /shared/keycloak-ui-shared/controls/table/PaginatingTableToolbar.tsx
 /shared/keycloak-ui-shared/controls/table/TableToolbar.tsx
 
-# === @keycloakify/keycloak-account-ui v260700.0.4 ===
+# === @keycloakify/keycloak-account-ui v260804.0.0 ===
 /account/api.ts
 /account/environment.ts
 /account/i18n-type.ts
@@ -127,6 +133,7 @@
 /account/i18n/messages_ja.properties
 /account/i18n/messages_ka.properties
 /account/i18n/messages_kk.properties
+/account/i18n/messages_ko.properties
 /account/i18n/messages_ky.properties
 /account/i18n/messages_lt.properties
 /account/i18n/messages_lv.properties
@@ -157,6 +164,7 @@
 /account/resources/ShareTheResource.tsx
 /account/root/PageNav.tsx
 /account/root/Root.tsx
+/account/session-expired/SessionExpired.tsx
 /account/utils/formatDate.ts
 /account/utils/joinPath.ts
 /account/utils/useAccountAlerts.ts
